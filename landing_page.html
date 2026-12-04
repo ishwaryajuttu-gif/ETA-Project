@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Transformer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; margin: 0; background: #f5f5fa; color: #222; }
+  header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white;
+           text-align: center; padding: 50px 20px; }
+  header h1 { margin: 0 0 10px 0; }
+  main { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .tabs button { padding: 10px 16px; border: none; background: #ddd; cursor: pointer;
+                 border-radius: 6px 6px 0 0; margin-right: 4px; }
+  .tabs button.active { background: #4f46e5; color: white; }
+  .panel { display: none; background: white; padding: 20px; border-radius: 0 8px 8px 8px; }
+  .panel.show { display: block; }
+  textarea { width: 100%; height: 120px; padding: 10px; font-size: 15px; }
+  .count { color: #666; margin-top: 5px; }
+  @media (max-width: 600px) { header { padding: 30px 15px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Content Transformer</h1>
+  <p>Turn any text or PDF into a summary, quiz or report - checked by an AI reviewer.</p>
+</header>
+
+<main>
+  <h2>How it works</h2>
+  <div class="tabs">
+    <button class="active" onclick="showPanel(0, this)">1. Input</button>
+    <button onclick="showPanel(1, this)">2. Generate</button>
+    <button onclick="showPanel(2, this)">3. Review</button>
+  </div>
+  <div class="panel show">Paste text or upload a PDF. The text is cleaned and trimmed.</div>
+  <div class="panel">The AI writes a summary, quiz or report using a prompt template.</div>
+  <div class="panel">A second AI step checks the draft against your text and fixes anything made up.</div>
+
+  <h2>Try the word counter</h2>
+  <textarea id="demo" placeholder="Type or paste some text..."></textarea>
+  <div class="count" id="count">0 words, 0 characters</div>
+</main>
+
+<script>
+  // switch between the "how it works" tabs
+  function showPanel(index, button) {
+    document.querySelectorAll(".panel").forEach(function (p, i) {
+      p.classList.toggle("show", i === index);
+    });
+    document.querySelectorAll(".tabs button").forEach(function (b) {
+      b.classList.remove("active");
+    });
+    button.classList.add("active");
+  }
+
+  // live word and character counter
+  document.getElementById("demo").addEventListener("input", function () {
+    var text = this.value.trim();
+    var words = text === "" ? 0 : text.split(/\s+/).length;
+    document.getElementById("count").textContent = words + " words, " + this.value.length + " characters";
+  });
+</script>
+</body>
+</html>

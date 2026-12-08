@@ -8,11 +8,10 @@ import streamlit as st
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from member1_app.pdf_utils import clean_text, read_pdf          # Member 1
-from member2_agent.agent import run_agent                        # Member 2
-from member3_design.styles import HEADER_HTML, VERDICT_MESSAGES  # Member 3
-from member4_data.logger import get_stats, load_log, save_log    # Member 4
-
+from pdf_utils import clean_text, read_pdf
+from agent import run_agent
+from styles import HEADER_HTML, VERDICT_MESSAGES
+from logger import get_stats, load_log, save_log
 SAMPLE_TEXT = """Photosynthesis is the process by which green plants, algae and some bacteria convert light energy into chemical energy. It takes place mainly in the leaves of plants, inside small structures called chloroplasts. Chloroplasts contain a green pigment called chlorophyll, which absorbs sunlight, mostly in the red and blue parts of the spectrum.
 
 The process has two main stages. In the light-dependent reactions, light energy is used to split water molecules into oxygen, protons and electrons. The oxygen is released into the air as a by-product, and the captured energy is stored in the molecules ATP and NADPH. In the second stage, called the Calvin cycle, the plant uses ATP and NADPH to turn carbon dioxide from the air into glucose, a simple sugar.

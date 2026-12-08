@@ -7,7 +7,7 @@ from datetime import datetime
 import pandas as pd
 
 # log.csv is created in the project root
-LOG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "log.csv")
+LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "log.csv")
 LOG_COLUMNS = ["time", "output_type", "level", "input_chars", "output_chars",
                "verdict", "seconds", "success"]
 

@@ -1,17 +1,22 @@
-# Content Transformer - GenAI Platform for Automated Content Transformation
-CDS208 - Emerging Tools and Applications - Final Project
+# GenAI Content Transformer (CDS208)
+Turns pasted text or a PDF into a summary, quiz or report, then an AI reviewer checks it.
 
-A Streamlit app that turns pasted text or a PDF into a **Summary, Quiz or Report**.
-It uses 2 AI steps: **Generate** a draft, then **Review** it against the original text and fix anything made up.
-Every run is saved to `log.csv` and shown in a Power BI dashboard.
+Live app: https://eta-project-xxj6.onrender.com
 
-## Group members
-| Name | Student ID | Role | Folder |
-|---|---|---|---|
-| | | Member 1 - Team lead, main app, PDF reading | `member1_app/` |
-| | | Member 2 - Prompts and AI agent | `member2_agent/` |
-| | | Member 3 - Design (HTML, CSS, JavaScript) | `member3_design/` |
-| | | Member 4 - Log, Power BI, testing | `member4_data/` |
+## Run locally
+pip install -r requirements.txt
+Create a .env file containing: GEMINI_API_KEY=your_key
+streamlit run app.py
+
+## Files
+app.py (UI), pdf_utils.py (PDF/text), agent.py + prompts.py (generate + review),
+styles.py + landing_page.html (design), logger.py (log.csv), test_project.py (tests)
+
+## Team
+Ishwarya J S  - app, PDF reading, integration
+Saijayni M S  - prompts and agent
+Jasmitha N R V  - design (HTML/CSS/JS)
+Nibras S - logger, tests, Power BI
 
 ## Project structure
 ```
